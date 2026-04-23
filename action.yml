@@ -1,0 +1,24 @@
+name: 'Security Scanner Workflow'
+description: 'Automated security scanning, dependency auditing, and vulnerability reporting'
+inputs:
+  github-token:
+    description: 'GitHub token for API access'
+    required: true
+  config-path:
+    description: 'Path to configuration file'
+    required: false
+    default: '.securityrc.json'
+  block-on-critical:
+    description: 'Fail workflow on critical vulnerabilities'
+    required: false
+    default: 'true'
+  block-on-high:
+    description: 'Fail workflow on high vulnerabilities'
+    required: false
+    default: 'false'
+runs:
+  using: 'node20'
+  main: 'src/index.js'
+branding:
+  icon: 'shield'
+  color: 'red'
